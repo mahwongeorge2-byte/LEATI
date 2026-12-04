@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="LEATI — your words, your space.">
+  <title>LEATI — Your words, your space</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10100f;--panel:#191917;--line:#34332e;--gold:#d8b66b;--muted:#a7a398;--white:#f5f2e9}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#29251a 0,transparent 38%),var(--bg);color:var(--white);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit}.wrap{width:min(1080px,92%);margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .brand{font-weight:900;letter-spacing:.22em;color:var(--gold);font-size:1.15rem}.nav small{color:var(--muted)}
+    main{padding:76px 0 56px}.hero{max-width:720px}.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;font-weight:800}
+    h1{font-size:clamp(3rem,8vw,6.5rem);line-height:.98;letter-spacing:-.065em;margin:18px 0 24px}h1 span{color:var(--gold)}
+    .lead{font-size:1.15rem;color:#c7c2b6;max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 0}
+    button{border:0;border-radius:10px;padding:13px 19px;font-weight:750;cursor:pointer;background:var(--gold);color:#17140d}
+    button.secondary{background:transparent;color:var(--white);border:1px solid var(--line)}button:disabled{opacity:.55;cursor:not-allowed}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:60px}
+    .card{background:linear-gradient(145deg,#1d1d19,#151513);border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+    h2{font-size:1.25rem;margin:0 0 8px}.muted{color:var(--muted);font-size:.93rem}
+    label{display:block;font-size:.85rem;color:#d6d0c2;margin:14px 0 6px}
+    input,textarea{width:100%;padding:13px 14px;border-radius:9px;border:1px solid var(--line);background:#10100f;color:var(--white);font:inherit;outline:none}
+    input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:120px;resize:vertical}
+    .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.row button{flex:1}
+    .status{min-height:24px;margin-top:12px;color:var(--gold);font-size:.9rem;overflow-wrap:anywhere}
+    .hidden{display:none!important}.message{padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.message:last-child{border:0}
+    .share{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}.share code{color:var(--gold);overflow-wrap:anywhere}
+    footer{border-top:1px solid #ffffff12;padding:25px 0 40px;color:var(--muted);font-size:.82rem}
+    @media(max-width:700px){main{padding-top:54px}.grid{grid-template-columns:1fr;margin-top:42px}.nav small{display:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav"><a class="brand" href="./" aria-label="Leati home">LEATI</a><small>Your words. Your space.</small></header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">A space to speak freely</div>
+        <h1>Your words.<br><span>Your space.</span></h1>
+        <p class="lead">Create your own page, share your link, and receive messages from people who have something to say.</p>
+        <div class="actions"><button id="startBtn">Create your page</button><button class="secondary" id="loginBtn">Log in</button></div>
+      </section>
+      <section class="grid">
+        <div class="card" id="authCard">
+          <h2 id="authTitle">Create your LEATI page</h2>
+          <p class="muted" id="authHint">Choose a username and email to get started.</p>
+          <form id="authForm">
+            <label for="username">Username</label><input id="username" autocomplete="username" minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]+" placeholder="yourname" required>
+            <label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <label for="password">Password</label><input id="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+            <div class="row"><button id="authSubmit" type="submit">Create account</button></div>
+          </form>
+          <div class="status" id="authStatus" role="status" aria-live="polite"></div>
+        </div>
+        <div class="card" id="publicCard">
+          <h2 id="publicTitle">Send an anonymous message</h2>
+          <p class="muted" id="publicHint">Have something kind, helpful, or honest to say? Leave a message.</p>
+          <form id="messageForm">
+            <label for="recipient">Page username</label><input id="recipient" placeholder="username" maxlength="24" required>
+            <label for="messageBody">Your message</label><textarea id="messageBody" maxlength="500" placeholder="Write your message (up to 500 characters)..." required></textarea>
+            <div class="row"><button type="submit">Send message</button></div>
+          </form>
+          <div class="status" id="messageStatus" role="status" aria-live="polite"></div>
+        </div>
+        <div class="card hidden" id="inboxCard">
+          <h2>Your inbox</h2><p class="muted">Messages sent to your page appear here.</p>
+          <div class="share"><code id="shareLink"></code><button class="secondary" id="copyLink" type="button">Copy link</button></div>
+          <div id="inbox" class="muted" style="margin-top:18px">No messages loaded yet.</div>
+          <div class="row"><button class="secondary" id="refreshInbox" type="button">Refresh inbox</button><button class="secondary" id="logoutBtn" type="button">Log out</button></div>
+        </div>
+      </section>
+    </main>
+    <footer>LEATI is an early prototype. Messages are not guaranteed to be anonymous or private from platform operators. Do not share sensitive personal information. Be respectful; harmful messages can be deleted by the page owner.</footer>
+  </div>
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    const SUPABASE_URL = 'https://mbtvdpcwtpsflxfpadcm.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_yC1KfWKpCoyWwRssZnLi-g_HFECZoqw';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    const $ = id => document.getElementById(id);
+    let mode = 'signup';
+    let currentProfile = null;
+    const setStatus = (id, message) => { $(id).textContent = message || ''; };
+    const usernamePattern = /^[a-z0-9_]{3,24}$/;
+    $('startBtn').addEventListener('click', () => { $('username').focus(); $('authCard').scrollIntoView({behavior:'smooth'}); mode='signup'; $('authTitle').textContent='Create your LEATI page'; $('authSubmit').textContent='Create account'; });
+    $('loginBtn').addEventListener('click', () => { mode='login'; $('authTitle').textContent='Welcome back'; $('authHint').textContent='Log in to open your inbox.'; $('username').closest('label').style.display='none'; $('username').style.display='none'; $('authSubmit').textContent='Log in'; $('authCard').scrollIntoView({behavior:'smooth'}); });
+    $('authForm').addEventListener('submit', async e => {
+      e.preventDefault(); setStatus('authStatus','Working…');
+      const email=$('email').value.trim(), password=$('password').value;
+      const username=$('username').value.trim().toLowerCase();
+      if(mode==='signup' && !usernamePattern.test(username)){setStatus('authStatus','Use 3–24 lowercase letters, numbers, or underscores.');return;}
+      const result = mode==='signup'
+        ? await supabase.auth.signUp({email,password})
+        : await supabase.auth.signInWithPassword({email,password});
+      if(result.error){setStatus('authStatus',result.error.message);return;}
+      if(mode==='signup'){
+        if(!result.data.user){setStatus('authStatus','Check your email to confirm your account.');return;}
+        if(!result.data.session){setStatus('authStatus','Check your email to confirm your account, then log in.');return;}
+        const {error}=await supabase.from('profiles').insert({id:result.data.user.id,username});
+        if(error){setStatus('authStatus',error.message);return;}
+        currentProfile={id:result.data.user.id,username};
+      } else {
+        const {data:{user}}=await supabase.auth.getUser();
+        const {data,error}=await supabase.from('profiles').select('id,username').eq('id',user.id).single();
+        if(error){setStatus('authStatus',error.message);return;} currentProfile=data;
+      }
+      setStatus('authStatus','You’re signed in. Your page is ready.');
+      showInbox();
+    });
+    async function showInbox(){
+      $('inboxCard').classList.remove('hidden');
+      const url=new URL(location.href); url.search=''; url.hash='';
+      $('shareLink').textContent=url.toString()+'?u='+encodeURIComponent(currentProfile.username);
+      await loadInbox();
+    }
+    async function loadInbox(){
+      if(!currentProfile)return;
+      $('inbox').textContent='Loading…';
+      const {data,error}=await supabase.from('messages').select('id,body,created_at').eq('recipient_id',currentProfile.id).order('created_at',{ascending:false}).limit(100);
+      if(error){$('inbox').textContent=error.message;return;}
+      $('inbox').replaceChildren();
+      if(!data?.length){$('inbox').textContent='No messages yet. Share your link to get started.';return;}
+      for(const item of data){
+        const el=document.createElement('div');el.className='message';
+        const body=document.createElement('div');body.textContent=item.body;
+        const date=document.createElement('small');date.className='muted';date.textContent=new Date(item.created_at).toLocaleString();
+        const del=document.createElement('button');del.className='secondary';del.type='button';del.textContent='Delete';
+        del.addEventListener('click',async()=>{const {error}=await supabase.from('messages').delete().eq('id',item.id);if(error){setStatus('authStatus',error.message);}else{await loadInbox();}});
+        el.append(body,date,del);$('inbox').append(el);
+      }
+    }
+    $('refreshInbox').addEventListener('click',loadInbox);
+    $('copyLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('shareLink').textContent);setStatus('authStatus','Link copied.');}catch{setStatus('authStatus','Copy your link manually.');}});
+    $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();currentProfile=null;$('inboxCard').classList.add('hidden');setStatus('authStatus','Logged out.');});
+    $('messageForm').addEventListener('submit',async e=>{
+      e.preventDefault();setStatus('messageStatus','Sending…');
+      const username=$('recipient').value.trim().toLowerCase();
+      if(!usernamePattern.test(username)){setStatus('messageStatus','Enter a valid page username.');return;}
+      const {data:profile,error:profileError}=await supabase.from('profiles').select('id').eq('username',username).single();
+      if(profileError||!profile){setStatus('messageStatus','That page could not be found.');return;}
+      const body=$('messageBody').value.trim();
+      if(!body){setStatus('messageStatus','Write a message first.');return;}
+      const {error}=await supabase.from('messages').insert({recipient_id:profile.id,body});
+      if(error){setStatus('messageStatus',error.message);return;}
+      $('messageBody').value='';setStatus('messageStatus','Message sent.');
+    });
+    const params=new URLSearchParams(location.search);
+    if(params.has('u')){$('recipient').value=params.get('u');$('publicHint').textContent='Leave a message for @'+params.get('u')+'.';}
+    const {data:{session}}=await supabase.auth.getSession();
+    if(session){
+      const {data:userData}=await supabase.auth.getUser();
+      const {data}=await supabase.from('profiles').select('id,username').eq('id',userData.user.id).maybeSingle();
+      if(data){currentProfile=data;showInbox();}
+    }
+  </script>
+</body>
+</html>
