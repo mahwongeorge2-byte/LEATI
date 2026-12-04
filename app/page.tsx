@@ -80,7 +80,7 @@ export default function Home() {
   return <main className="shell">
     <header className="topbar"><Link className="wordmark" href="/">LEATI<span>•</span></Link><span className="top-note">A little more honest.</span></header>
     {!session ? <section className="hero-grid">
-      <div className="hero-copy"><div className="eyebrow"><span className="pulse"/> YOUR SPACE, YOUR RULES</div><h1>Say it without<br/><em>the spotlight.</em></h1><p className="lead">A simple link where people can leave you honest messages — without putting their name on them.</p>
+      <div className="hero-copy"><div className="eyebrow"><span className="pulse"/> YOUR SPACE, YOUR RULES</div><h1>Listen. Express.<br/><em>Ask. Talk. Inspire.</em></h1><p className="lead">A simple link where people can leave you honest messages — without putting their name on them.</p>
         <div className="feature-row"><div className="feature-icon">✳</div><div><strong>Anonymous by design</strong><span>Your inbox shows the message, not who sent it.</span></div></div>
         <div className="feature-row"><div className="feature-icon">⌁</div><div><strong>Your inbox stays yours</strong><span>Only you can read and delete messages sent to you.</span></div></div>
         <p className="small-print">Be kind. Don’t share private information or use anonymity to hurt someone.</p>
