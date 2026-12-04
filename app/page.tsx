@@ -90,7 +90,7 @@ export default function Home() {
   if (!supabase) return <main className="shell"><div className="notice">Supabase configuration is missing. Add the project URL and publishable key in Vercel.</div></main>;
 
   return <main className="shell">
-    <header className="topbar"><Link className="wordmark" href="/">LEATI<span>•</span></Link><span className="top-note">A little more honest.</span></header>
+    <header className="topbar"><Link className="wordmark" href="/">LEATI<span>•</span></Link>{profile ? <Link className="top-note inbox-top-link" href="/inbox">Inbox <span aria-hidden="true">↗</span></Link> : <span className="top-note">A little more honest.</span>}</header>
     {!session ? <section className="hero-grid">
       <div className="hero-copy"><div className="eyebrow"><span className="pulse"/> YOUR SPACE, YOUR RULES</div><h1>Listen. Express.<br/><em>Ask. Talk. Inspire.</em></h1><p className="lead">A simple link where people can leave you thoughtful messages — without putting their name on them.</p>
         <div className="feature-row"><div className="feature-icon">✳</div><div><strong>Anonymous by design</strong><span>Your inbox shows the message, not who sent it.</span></div></div>
